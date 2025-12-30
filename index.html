@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>C. Balamurugan | Java Full Stack Developer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --color-1: #9D4EDD;  /* Purple */
+      --color-2: #FFD700;  /* Gold */
+      --color-3: #00CED1;  /* Dark Turquoise */
+      --color-4: #FF6B8B;  /* Pink */
+      --color-5: #7CFC00;  /* Lawn Green */
+      --color-6: #FFA500;  /* Orange */
+      --color-7: #8A2BE2;  /* Blue Violet */
+      --color-8: #00FF7F;  /* Spring Green */
+      --dark-bg: #0F172A;  /* Dark Blue */
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    body {
+      background-color: var(--dark-bg);
+      color: #fff;
+      overflow-x: hidden;
+      position: relative;
+    }
+    
+    /* Animated Background */
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      background: 
+        radial-gradient(circle at 10% 20%, rgba(157, 78, 221, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(255, 215, 0, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(0, 206, 209, 0.1) 0%, transparent 60%),
+        linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+    }
+    
+    .floating-shapes {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+    
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+      opacity: 0.2;
+      animation: floatShape 25s infinite linear;
+    }
+    
+    .shape:nth-child(1) {
+      width: 400px;
+      height: 400px;
+      background: var(--color-1);
+      top: -100px;
+      left: -100px;
+      animation-delay: 0s;
+    }
+    
+    .shape:nth-child(2) {
+      width: 300px;
+      height: 300px;
+      background: var(--color-2);
+      top: 50%;
+      right: -50px;
+      animation-delay: -7s;
+      animation-duration: 30s;
+    }
+    
+    .shape:nth-child(3) {
+      width: 500px;
+      height: 500px;
+      background: var(--color-3);
+      bottom: -150px;
+      left: 30%;
+      animation-delay: -12s;
+      animation-duration: 35s;
+    }
+    
+    @keyframes floatShape {
+      0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+      }
+      25% {
+        transform: translate(150px, 80px) rotate(90deg);
+      }
+      50% {
+        transform: translate(-100px, 200px) rotate(180deg);
+      }
+      75% {
+        transform: translate(80px, -100px) rotate(270deg);
+      }
+    }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 12px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(45deg, var(--color-1), var(--color-2), var(--color-3));
+      border-radius: 10px;
+      border: 2px solid var(--dark-bg);
+    }
+    
+    /* Navbar */
+    .navbar {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(20px);
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(157, 78, 221, 0.3);
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+    
+    .navbar-brand {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 1.8rem;
+      background: linear-gradient(45deg, var(--color-1), var(--color-2), var(--color-3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .nav-link {
+      color: #fff !important;
+      margin: 0 12px;
+      font-weight: 500;
+      position: relative;
+      transition: all 0.3s;
+      padding: 5px 0 !important;
+    }
+    
+    .nav-link:hover {
+      color: var(--color-2) !important;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--color-1), var(--color-2));
+      transition: width 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      border-radius: 2px;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    /* Navbar Icons */
+    .nav-icon {
+      font-size: 1.1rem;
+      margin-right: 8px;
+      vertical-align: middle;
+      background: linear-gradient(45deg, var(--color-2), var(--color-3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 100px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+    
+    .hero-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 4.1rem;
+      background: linear-gradient(45deg, var(--color-1), var(--color-2), var(--color-3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+      line-height: 1.1;
+      text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    .hero-subtitle {
+      font-size: 1.8rem;
+      color: var(--color-2);
+      margin-bottom: 30px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+    
+    .hero-text {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 600px;
+      margin-bottom: 40px;
+      line-height: 1.8;
+    }
+    
+    .hero-photo-container {
+      position: relative;
+      text-align: center;
+    }
+    
+    .hero-photo {
+      width: 320px;
+      height: 340px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 8px solid transparent;
+      background: linear-gradient(45deg, var(--color-1), var(--color-2), var(--color-3), var(--color-4)) border-box;
+      box-shadow: 
+        0 0 50px rgba(157, 78, 221, 0.6),
+        0 0 100px rgba(255, 215, 0, 0.4),
+        0 0 150px rgba(0, 206, 209, 0.3);
+      animation: photoGlow 3s ease-in-out infinite alternate;
+      transition: all 0.5s ease;
+    }
+    
+    .hero-photo:hover {
+      transform: scale(1.05);
+      box-shadow: 
+        0 0 60px rgba(157, 78, 221, 0.8),
+        0 0 120px rgba(255, 215, 0, 0.6),
+        0 0 180px rgba(0, 206, 209, 0.4);
+    }
+    
+    @keyframes photoGlow {
+      0% {
+        box-shadow: 
+          0 0 40px rgba(157, 78, 221, 0.5),
+          0 0 80px rgba(255, 215, 0, 0.3),
+          0 0 120px rgba(0, 206, 209, 0.2);
+      }
+      100% {
+        box-shadow: 
+          0 0 60px rgba(157, 78, 221, 0.8),
+          0 0 120px rgba(255, 215, 0, 0.5),
+          0 0 180px rgba(0, 206, 209, 0.3);
+      }
+    }
+    
+    .photo-frame {
+      position: absolute;
+      top: -20px;
+      left: -20px;
+      right: -20px;
+      bottom: -20px;
+      border: 4px solid transparent;
+      border-radius: 50%;
+      background: linear-gradient(45deg, var(--color-1), var(--color-2), var(--color-3), var(--color-4)) border-box;
+      -webkit-mask: 
+        linear-gradient(#fff 0 0) padding-box, 
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: rotateFrame 25s linear infinite;
+    }
+    
+    @keyframes rotateFrame {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+    
+    /* Buttons */
+    .btn-gradient {
+      background: linear-gradient(45deg, var(--color-1), var(--color-2));
+      border: none;
+      color: white;
+      padding: 14px 35px;
+      border-radius: 50px;
+      font-weight: 600;
+      margin: 10px;
+      transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+    }
+    
+    .btn-gradient::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(45deg, var(--color-3), var(--color-4));
+      transition: all 0.6s ease;
+      z-index: -1;
+    }
+    
+    .btn-gradient:hover::before {
+      width: 100%;
+    }
+    
+    .btn-gradient:hover {
+      transform: translateY(-7px) scale(1.05);
+      box-shadow: 0 15px 35px rgba(157, 78, 221, 0.5);
+      letter-spacing: 1px;
+    }
+    
+    .btn-outline-glow {
+      background: transparent;
+      border: 2px solid var(--color-2);
+      color: var(--color-2);
+      padding: 14px 35px;
+      border-radius: 50px;
+      font-weight: 600;
+      margin: 10px;
+      transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      position: relative;
+      overflow: hidden;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+    }
+    
+    .btn-outline-glow::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 100%;
+      background: var(--color-2);
+      transition: all 0.6s ease;
+      z-index: -1;
+    }
+    
+    .btn-outline-glow:hover::before {
+      width: 100%;
+    }
+    
+    .btn-outline-glow:hover {
+      background: var(--color-2);
+      color: var(--dark-bg);
+      box-shadow: 0 0 30px rgba(255, 215, 0, 0.7);
+      transform: translateY(-7px) scale(1.05);
+      letter-spacing: 1px;
+    }
+    
+    /* Section Styling */
+    .section {
+      padding: 120px 0;
+      position: relative;
+    }
+    
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 3.2rem;
+      text-align: center;
+      margin-bottom: 80px;
+      position: relative;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    
+    .section-title span {
+      background: linear-gradient(45deg, var(--color-1), var(--color-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 6px;
+      background: linear-gradient(90deg, var(--color-1), var(--color-2), var(--color-3));
+      border-radius: 6px;
+      box-shadow: 0 5px 15px rgba(157, 78, 221, 0.3);
+    }
+    
+    /* About Section */
+    .about-card {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(15px);
+      border-radius: 25px;
+      padding: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+      transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .about-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--color-1), var(--color-2), var(--color-3));
+    }
+    
+    .about-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 
+        0 35px 80px rgba(0, 0, 0, 0.4),
+        0 0 40px rgba(157, 78, 221, 0.3);
+    }
+    
+    .fun-fact-box {
+      background: linear-gradient(135deg, rgba(157, 78, 221, 0.25), rgba(255, 215, 0, 0.25));
+      border-radius: 20px;
+      padding: 35px;
+      margin-top: 40px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+    
+    .fun-fact-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(157, 78, 221, 0.2);
+    }
+    
+    .fun-fact-box::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(45deg, var(--color-1), var(--color-2), var(--color-3), var(--color-4));
+      z-index: -1;
+      border-radius: 22px;
+      animation: borderRotate 3s linear infinite;
+    }
+    
+    @keyframes borderRotate {
+      0% {
+        filter: hue-rotate(0deg);
+      }
+      100% {
+        filter: hue-rotate(360deg);
+      }
+    }
+    
+    /* Skills Section */
+    .skill-item {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 30px;
+      border-left: 6px solid var(--color-1);
+      transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .skill-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, transparent, rgba(157, 78, 221, 0.1), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.6s ease;
+    }
+    
+    .skill-item:hover::before {
+      transform: translateX(100%);
+    }
+    
+    .skill-item:hover {
+      transform: translateX(15px) scale(1.03);
+      background: rgba(157, 78, 221, 0.15);
+      border-left-color: var(--color-2);
+      box-shadow: 0 15px 35px rgba(157, 78, 221, 0.2);
+    }
+    
+    .skill-item:nth-child(2) {
+      border-left-color: var(--color-2);
+    }
+    
+    .skill-item:nth-child(2):hover {
+      background: rgba(255, 215, 0, 0.15);
+      border-left-color: var(--color-3);
+    }
+    
+    .skill-item:nth-child(3) {
+      border-left-color: var(--color-3);
+    }
+    
+    .skill-item:nth-child(3):hover {
+      background: rgba(0, 206, 209, 0.15);
+      border-left-color: var(--color-1);
+    }
+    
+    .skill-item:nth-child(4) {
+      border-left-color: var(--color-4);
+    }
+    
+    .skill-item:nth-child(4):hover {
+      background: rgba(255, 107, 139, 0.15);
+      border-left-color: var(--color-2);
+    }
+    
+    .skill-icon {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      background: linear-gradient(45deg, var(--color-1), var(--color-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-block;
+      transition: all 0.3s ease;
+    }
+    
+    .skill-item:hover .skill-icon {
+      transform: scale(1.2) rotate(10deg);
+    }
+    
+    .skill-item:nth-child(2) .skill-icon {
+      background: linear-gradient(45deg, var(--color-2), var(--color-3));
+    }
+    
+    .skill-item:nth-child(3) .skill-icon {
+      background: linear-gradient(45deg, var(--color-3), var(--color-1));
+    }
+    
+    .skill-item:nth-child(4) .skill-icon {
+      background: linear-gradient(45deg, var(--color-4), var(--color-2));
+    }
+    
+    /* Projects Section */
+    .project-card {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 25px;
+      overflow: hidden;
+      height: 100%;
+      transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      position: relative;
+    }
+    
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg, var(--color-1), var(--color-2), var(--color-3));
+      z-index: 2;
+    }
+    
+    .project-card:hover {
+      transform: translateY(-20px) scale(1.03);
+      box-shadow: 
+        0 40px 70px rgba(0, 0, 0, 0.4),
+        0 0 50px rgba(157, 78, 221, 0.3);
+    }
+    
+    .project-header {
+      padding: 30px;
+      background: rgba(0, 0, 0, 0.25);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      position: relative;
+      z-index: 1;
+    }
+    
+    .project-body {
+      padding: 30px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .tech-tag {
+      display: inline-block;
+      background: rgba(157, 78, 221, 0.25);
+      color: var(--color-1);
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin: 8px 8px 8px 0;
+      border: 1px solid rgba(157, 78, 221, 0.4);
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .tech-tag:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(157, 78, 221, 0.3);
+    }
+    
+    .tech-tag:nth-child(2n) {
+      background: rgba(255, 215, 0, 0.25);
+      color: var(--color-2);
+      border-color: rgba(255, 215, 0, 0.4);
+    }
+    
+    .tech-tag:nth-child(3n) {
+      background: rgba(0, 206, 209, 0.25);
+      color: var(--color-3);
+      border-color: rgba(0, 206, 209, 0.4);
+    }
+    
+    .tech-tag:nth-child(4n) {
+      background: rgba(255, 107, 139, 0.25);
+      color: var(--color-4);
+      border-color: rgba(255, 107, 139, 0.4);
+    }
+    
+    .tech-tag:nth-child(5n) {
+      background: rgba(124, 252, 0, 0.25);
+      color: var(--color-5);
+      border-color: rgba(124, 252, 0, 0.4);
+    }
+    
+    /* Contact Section */
+    .contact-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(15px);
+      border-radius: 25px;
+      padding: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      transition: all 0.4s ease;
+    }
+    
+    .contact-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 
+        0 35px 80px rgba(0, 0, 0, 0.4),
+        0 0 40px rgba(157, 78, 221, 0.2);
+    }
+    
+    .contact-icon {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(45deg, var(--color-1), var(--color-2));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 30px;
+      font-size: 2.5rem;
+      color: white;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .contact-icon::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, var(--color-3), var(--color-4));
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    
+    .contact-icon:hover::before {
+      opacity: 1;
+    }
+    
+    .contact-icon i {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .contact-icon:hover {
+      transform: rotate(15deg) scale(1.1);
+    }
+    
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 50px;
+    }
+    
+    .social-link {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: white;
+      text-decoration: none;
+      transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .social-link::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, var(--color-1), var(--color-2));
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    
+    .social-link:hover::before {
+      opacity: 1;
+    }
+    
+    .social-link i {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .social-link:hover {
+      transform: translateY(-15px) scale(1.15);
+      box-shadow: 0 15px 30px rgba(157, 78, 221, 0.4);
+    }
+    
+    .social-link:nth-child(1) {
+      background: linear-gradient(45deg, #333, #000);
+    }
+    
+    .social-link:nth-child(2) {
+      background: linear-gradient(45deg, #0077B5, #00A0DC);
+    }
+    
+    .social-link:nth-child(3) {
+      background: linear-gradient(45deg, var(--color-3), var(--color-1));
+    }
+    
+    /* Footer */
+    footer {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 40px 0;
+      text-align: center;
+      border-top: 1px solid rgba(157, 78, 221, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--color-1), var(--color-2), var(--color-3));
+    }
+    
+    /* Timeline for Education */
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+    }
+    
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--color-1), var(--color-2), var(--color-3));
+      box-shadow: 0 0 20px rgba(157, 78, 221, 0.5);
+    }
+    
+    .timeline-item {
+      position: relative;
+      margin-bottom: 40px;
+      padding-left: 25px;
+      transition: all 0.3s ease;
+    }
+    
+    .timeline-item:hover {
+      transform: translateX(10px);
+    }
+    
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -30px;
+      top: 8px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--color-2);
+      border: 4px solid var(--dark-bg);
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+      transition: all 0.3s ease;
+    }
+    
+    .timeline-item:hover::before {
+      background: var(--color-1);
+      transform: scale(1.2);
+      box-shadow: 0 0 30px rgba(157, 78, 221, 0.7);
+    }
+    
+    /* Experience Section
+    .experience-card {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 25px;
+      padding: 35px;
+      margin-bottom: 35px;
+      border-left: 6px solid var(--color-3);
+      transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .experience-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, transparent, rgba(0, 206, 209, 0.1), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.6s ease;
+    }
+    
+    .experience-card:hover::before {
+      transform: translateX(100%);
+    }
+    
+    .experience-card:hover {
+      transform: translateY(-10px);
+      background: rgba(0, 206, 209, 0.15);
+      border-left-color: var(--color-2);
+      box-shadow: 0 20px 40px rgba(0, 206, 209, 0.2);
+    } */
+    
+    /* Star Rating */
+    .star-rating {
+      color: var(--color-2);
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+    }
+    
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .hero-title {
+        font-size: 3.8rem;
+      }
+    }
+    
+    @media (max-width: 992px) {
+      .hero-title {
+        font-size: 3.2rem;
+      }
+      
+      .hero-photo {
+        width: 280px;
+        height: 280px;
+      }
+      
+      .section-title {
+        font-size: 2.8rem;
+      }
+      
+      .about-card, .contact-card {
+        padding: 40px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.8rem;
+      }
+      
+      .hero-subtitle {
+        font-size: 1.5rem;
+      }
+      
+      .section {
+        padding: 80px 0;
+      }
+      
+      .section-title {
+        font-size: 2.4rem;
+        margin-bottom: 60px;
+      }
+      
+      .hero-photo {
+        width: 250px;
+        height: 250px;
+        margin-top: 40px;
+      }
+      
+      .btn-gradient, .btn-outline-glow {
+        padding: 12px 25px;
+        font-size: 0.9rem;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .hero-title {
+        font-size: 2.4rem;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .about-card, .contact-card {
+        padding: 30px;
+      }
+      
+      .social-link {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Animated Background -->
+  <div class="animated-bg"></div>
+  <div class="floating-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <i class="fas fa-crown me-2"></i><i class="fas fa-code"></i>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="#home">
+              <i class="fas fa-home nav-icon"></i>Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#about">
+              <i class="fas fa-user-astronaut nav-icon"></i>About
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#skills">
+              <i class="fas fa-code-branch nav-icon"></i>Skills
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#projects">
+              <i class="fas fa-rocket nav-icon"></i>Projects
+            </a>
+          </li>
+          <!-- <li class="nav-item">
+            <a class="nav-link" href="#experience">
+              <i class="fas fa-briefcase nav-icon"></i>Experience
+            </a>
+          </li> -->
+          <li class="nav-item">
+            <a class="nav-link" href="#education">
+              <i class="fas fa-graduation-cap nav-icon"></i>Education
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contact">
+              <i class="fas fa-comments nav-icon"></i>Contact
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6">
+          <div class="hero-content">
+            <h1 class="hero-title">C.BALAMURUGAN</h1>
+            <h2 class="hero-subtitle">
+              <i class="fas fa-bolt me-2"></i>Java Full Stack Developer
+            </h2>
+            <p class="hero-text">
+              Creative Full Stack Developer with hands-on experience building modern web applications 
+              using cutting-edge technologies. Passionate about creating efficient, scalable solutions 
+              that merge elegant design with robust functionality.
+            </p>
+            <div class="hero-buttons">
+              <a href="Balamurugan_Full_Stack.pdf" class="btn btn-gradient" download target="_blank">
+                <i class="fas fa-file-download me-2"></i>Download Resume
+              </a>
+              <a href="#projects" class="btn btn-outline-glow">
+                <i class="fas fa-bolt me-2"></i>View Projects
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="hero-photo-container">
+            <div class="photo-frame"></div>
+            <img src="my.png" 
+                 alt="C. Balamurugan" class="hero-photo">
+            <div class="mt-4">
+              <h4 style="color: var(--color-2);">
+                <i class="fas fa-sparkles me-2"></i>Full Stack Developer
+              </h4>
+              <p style="color: rgba(255,255,255,0.85);">
+                <i class="fas fa-map-marker-alt me-1"></i>Chennai, Tamil Nadu
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-title">About <span>Me</span></h2>
+      <div class="row">
+        <div class="col-lg-10 mx-auto">
+          <div class="about-card">
+            <div class="row align-items-center">
+              <div class="col-lg-8">
+                <h3 style="color: var(--color-2); margin-bottom: 25px;">
+                  <i class="fas fa-star me-2"></i>Java Full Stack Developer
+                </h3>
+                <p style="font-size: 1.15rem; line-height: 1.9; margin-bottom: 25px; color: rgba(255,255,255,0.9);">
+                  Java Full Stack Developer with practical experience in building both frontend and backend applications 
+                  using HTML, CSS, JavaScript, Java, Spring Boot, JDBC, and MySQL. Strong knowledge of CRUD operations, 
+                  database integration, and scalable application design, seeking an entry-level developer role.
+                </p>
+                <p style="font-size: 1.15rem; line-height: 1.9; color: rgba(255,255,255,0.9);">
+                  Transitioned from Mechanical Engineering to Software Development through intensive self-learning 
+                  and project development. Developed multiple full-stack applications showcasing expertise in Java 
+                  ecosystem and modern web technologies.
+                </p>
+              </div>
+              <div class="col-lg-4 text-center">
+                <div class="mb-5">
+                  <i class="fas fa-bolt fa-4x" style="background: linear-gradient(45deg, var(--color-1), var(--color-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 20px;"></i>
+                  <h5 style="color: var(--color-2);">Fast Learner</h5>
+                  <p style="color: var(--color-3);">Adapt quickly to new technologies</p>
+                </div>
+                <div>
+                  <i class="fas fa-puzzle-piece fa-4x" style="background: linear-gradient(45deg, var(--color-2), var(--color-3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 20px;"></i>
+                  <h5 style="color: var(--color-2);">Problem Solver</h5>
+                  <p style="color: var(--color-3);">Strong analytical & debugging skills</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="fun-fact-box">
+              <h4><i class="fas fa-lightbulb me-2" style="color: var(--color-2);"></i>Developer Insight</h4>
+              <p class="mb-0" style="font-size: 1.15rem; color: rgba(255,255,255,0.9);">
+                I bridge the gap between mechanical precision and digital innovation! 
+                <span style="color: var(--color-2);">⚙️ → 💻</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION -->
+  <section id="skills" class="section" style="background: rgba(15, 23, 42, 0.7);">
+    <div class="container">
+      <h2 class="section-title">Technical <span>Skills</span></h2>
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6">
+          <div class="skill-item">
+            <div class="skill-icon">
+              <i class="fas fa-paint-brush"></i>
+            </div>
+            <h4 style="color: var(--color-1);">Frontend</h4>
+            <p style="color: rgba(255,255,255,0.8);">HTML5, CSS3, Bootstrap, JavaScript</p>
+            <div class="mt-3">
+              <span class="star-rating">
+                <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star-half-alt"></i>
+              </span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+          <div class="skill-item">
+            <div class="skill-icon">
+              <i class="fas fa-server"></i>
+            </div>
+            <h4 style="color: var(--color-2);">Backend</h4>
+            <p style="color: rgba(255,255,255,0.8);">Java, Spring Boot, JDBC, Multithreading, Collections</p>
+            <div class="mt-3">
+              <span class="star-rating">
+                <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i>
+              </span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+          <div class="skill-item">
+            <div class="skill-icon">
+              <i class="fas fa-database"></i>
+            </div>
+            <h4 style="color: var(--color-3);">Database</h4>
+            <p style="color: rgba(255,255,255,0.8);">MySQL, Spring Data JPA, Hibernate, Stored Procedures</p>
+            <div class="mt-3">
+              <span class="star-rating">
+                <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i>
+              </span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+          <div class="skill-item">
+            <div class="skill-icon">
+              <i class="fas fa-tools"></i>
+            </div>
+            <h4 style="color: var(--color-4);">Tools</h4>
+            <p style="color: rgba(255,255,255,0.8);">GitHub, Eclipse, VS Code, Maven</p>
+            <div class="mt-3">
+              <span class="star-rating">
+                <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star-half-alt"></i>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION -->
+  <section id="projects" class="section">
+    <div class="container">
+      <h2 class="section-title">My <span>Projects</span></h2>
+      <div class="row g-4">
+        <!-- Project 1 -->
+        <div class="col-lg-6">
+          <div class="project-card">
+            <div class="project-header">
+              <h4 style="color: var(--color-1);">
+                <i class="fas fa-chart-line me-2"></i>CareerBridge Platform
+              </h4>
+              <p class="mb-0" style="color: rgba(255,255,255,0.8);">Student & Professional Career Analytics Platform</p>
+            </div>
+            <div class="project-body">
+              <p style="color: rgba(255,255,255,0.9);">Developed backend modules for a career analytics platform using Java, Spring Boot, and MySQL. Focused on structured data storage and backend logic with emphasis on scalability and data consistency.</p>
+              <ul class="mb-3" style="color: rgba(255,255,255,0.9);">
+                <li>Backend module development with Java & Spring Boot</li>
+                <li>MySQL database design and implementation</li>
+                <li>Focus on scalability and data consistency</li>
+                <li>Structured data storage solutions</li>
+              </ul>
+              <div class="mt-4">
+                <span class="tech-tag">Java</span>
+                <span class="tech-tag">Spring Boot</span>
+                <span class="tech-tag">MySQL</span>
+                <span class="tech-tag">Backend</span>
+                <span class="tech-tag">Scalability</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Project 2 -->
+        <div class="col-lg-6">
+          <div class="project-card">
+            <div class="project-header">
+              <h4 style="color: var(--color-2);">
+                <i class="fas fa-user-shield me-2"></i>Spring Boot Login System
+              </h4>
+              <p class="mb-0" style="color: rgba(255,255,255,0.8);">Menu Based Login & Signup Application</p>
+            </div>
+            <div class="project-body">
+              <p style="color: rgba(255,255,255,0.9);">Console-based backend application implementing Signup, Login, and CRUD operations using Java and Spring Boot. Applied layered architecture with Spring Data JPA and Hibernate for database persistence.</p>
+              <ul class="mb-3" style="color: rgba(255,255,255,0.9);">
+                <li>Console-based authentication system</li>
+                <li>Layered architecture (Entity, Repository, Service)</li>
+                <li>Spring Data JPA & Hibernate integration</li>
+                <li>Complete CRUD operations implementation</li>
+              </ul>
+              <div class="mt-4">
+                <span class="tech-tag">Java</span>
+                <span class="tech-tag">Spring Boot</span>
+                <span class="tech-tag">JPA</span>
+                <span class="tech-tag">MySQL</span>
+                <span class="tech-tag">Hibernate</span>
+                <span class="tech-tag">Maven</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Project 3 -->
+        <div class="col-lg-6">
+          <div class="project-card">
+            <div class="project-header">
+              <h4 style="color: var(--color-3);">
+                <i class="fas fa-database me-2"></i>JDBC Authentication System
+              </h4>
+              <p class="mb-0" style="color: rgba(255,255,255,0.8);">JDBC Menu Based Login & Signup</p>
+            </div>
+            <div class="project-body">
+              <p style="color: rgba(255,255,255,0.9);">Built a Java backend console application using JDBC for authentication and database operations. Implemented MySQL stored procedures using CallableStatement for secure data access.</p>
+              <ul class="mb-3" style="color: rgba(255,255,255,0.9);">
+                <li>Java backend console application</li>
+                <li>JDBC database connectivity</li>
+                <li>MySQL stored procedures implementation</li>
+                <li>CallableStatement for secure data access</li>
+              </ul>
+              <div class="mt-4">
+                <span class="tech-tag">Java</span>
+                <span class="tech-tag">JDBC</span>
+                <span class="tech-tag">MySQL</span>
+                <span class="tech-tag">Stored Procedures</span>
+                <span class="tech-tag">Security</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Project 4 -->
+        <div class="col-lg-6">
+          <div class="project-card">
+            <div class="project-header">
+              <h4 style="color: var(--color-4);">
+                <i class="fas fa-user-graduate me-2"></i>Student Registration Portal
+              </h4>
+              <p class="mb-0" style="color: rgba(255,255,255,0.8);">Web Application | HTML, CSS, Bootstrap, JavaScript</p>
+            </div>
+            <div class="project-body">
+              <p style="color: rgba(255,255,255,0.9);">Developed a responsive frontend application using HTML, CSS, Bootstrap, and JavaScript. Implemented form validation, DOM manipulation, and local storage to enhance user experience.</p>
+              <ul class="mb-3" style="color: rgba(255,255,255,0.9);">
+                <li>Responsive web design with Bootstrap</li>
+                <li>JavaScript form validation</li>
+                <li>DOM manipulation techniques</li>
+                <li>Local storage data persistence</li>
+              </ul>
+              <div class="mt-4">
+                <span class="tech-tag">HTML5</span>
+                <span class="tech-tag">CSS3</span>
+                <span class="tech-tag">Bootstrap</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">Local Storage</span>
+                <span class="tech-tag">Responsive</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE SECTION -->
+  <!-- <section id="experience" class="section" style="background: rgba(15, 23, 42, 0.7);">
+    <div class="container">
+      <h2 class="section-title">Work <span>Experience</span></h2>
+      <div class="row">
+        <div class="col-lg-10 mx-auto">
+          <div class="experience-card">
+            <h3 style="color: var(--color-2);">
+              <i class="fas fa-industry me-2"></i>Quality Inspector – Graduate Engineer Trainee
+            </h3>
+            <p style="color: var(--color-3);">
+              <i class="fas fa-building me-1"></i>QH Talbros Pvt Ltd (Oragadam) & ZF Commercial Vehicle Control Systems (Chengalpattu)
+            </p>
+            <p style="color: rgba(255,255,255,0.85);">
+              <i class="fas fa-calendar-alt me-1"></i>November 2021 – January 2025
+            </p>
+            <ul style="color: rgba(255,255,255,0.9); margin-top: 20px; padding-left: 20px;">
+              <li>Performed quality checks on automotive and vehicle components</li>
+              <li>Supported monitoring, reporting, and inspection activities</li>
+              <li>Developed teamwork, discipline, adaptability, and attention to detail</li>
+              <li>Followed process-driven workflows in manufacturing environment</li>
+            </ul>
+            <div class="mt-4">
+              <span class="tech-tag" style="background: rgba(0,206,209,0.25); color: var(--color-3); border-color: rgba(0,206,209,0.4);">Teamwork</span>
+              <span class="tech-tag" style="background: rgba(0,206,209,0.25); color: var(--color-3); border-color: rgba(0,206,209,0.4);">Quality Control</span>
+              <span class="tech-tag" style="background: rgba(0,206,209,0.25); color: var(--color-3); border-color: rgba(0,206,209,0.4);">Process Management</span>
+              <span class="tech-tag" style="background: rgba(0,206,209,0.25); color: var(--color-3); border-color: rgba(0,206,209,0.4);">Attention to Detail</span>
+            </div>
+          </div>
+          
+          <div class="text-center mt-5">
+            <p style="color: var(--color-2); font-size: 1.2rem; font-weight: 500;">
+              <i class="fas fa-exchange-alt me-2"></i>
+              Successfully transitioned from Mechanical Engineering to Software Development, applying analytical skills 
+              and attention to detail from quality inspection to writing clean, efficient code.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+  <!-- EDUCATION SECTION -->
+  <section id="education" class="section">
+    <div class="container">
+      <h2 class="section-title">Education & <span>Certifications</span></h2>
+      <div class="row">
+        <div class="col-lg-8 mx-auto">
+          <div class="about-card">
+            <div class="timeline">
+              <div class="timeline-item">
+                <h4 style="color: var(--color-2);">
+                  <i class="fas fa-graduation-cap me-2"></i>B.Tech – Mechanical Engineering
+                </h4>
+                <p style="color: var(--color-3);">
+                  <i class="fas fa-university me-1"></i>Christ College of Engineering & Technology, Pondicherry
+                </p>
+                <p style="color: rgba(255,255,255,0.85);">
+                  <i class="fas fa-calendar me-1"></i>2017 – 2021 | 
+                  <i class="fas fa-chart-line me-1"></i>81% Aggregate
+                </p>
+              </div>
+              
+              <div class="timeline-item">
+                <h4 style="color: var(--color-2);">
+                  <i class="fas fa-certificate me-2"></i>Java Full Stack Developer Certification
+                </h4>
+                <p style="color: var(--color-3);">Course Completion</p>
+                <p style="color: rgba(255,255,255,0.85);">
+                  Comprehensive training in Java, Spring Boot, and full stack development
+                </p>
+              </div>
+              
+              <div class="timeline-item">
+                <h4 style="color: var(--color-2);">
+                  <i class="fas fa-certificate me-2"></i>Codearbon Certification
+                </h4>
+                <p style="color: var(--color-3);">Software Development</p>
+                <p style="color: rgba(255,255,255,0.85);">
+                  Certified in modern software development practices and methodologies
+                </p>
+              </div>
+              
+              <div class="timeline-item">
+                <h4 style="color: var(--color-2);">
+                  <i class="fas fa-school me-2"></i>HSC (Higher Secondary)
+                </h4>
+                <p style="color: var(--color-3);">
+                  <i class="fas fa-school me-1"></i>Professor Annoussamy Hr. Sec. School, Bahour
+                </p>
+                <p style="color: rgba(255,255,255,0.85);">
+                  <i class="fas fa-calendar me-1"></i>2015 – 2017 | 
+                  <i class="fas fa-chart-line me-1"></i>75%
+                </p>
+              </div>
+              
+              <div class="timeline-item">
+                <h4 style="color: var(--color-2);">
+                  <i class="fas fa-school me-2"></i>SSLC (Secondary School)
+                </h4>
+                <p style="color: var(--color-3);">
+                  <i class="fas fa-school me-1"></i>Professor Annoussamy Hr. Sec. School, Bahour
+                </p>
+                <p style="color: rgba(255,255,255,0.85);">
+                  <i class="fas fa-calendar me-1"></i>2014 – 2015 | 
+                  <i class="fas fa-chart-line me-1"></i>86%
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="section" style="background: rgba(15, 23, 42, 0.7);">
+    <div class="container">
+      <h2 class="section-title">Get In <span>Touch</span></h2>
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="contact-card">
+            <div class="row">
+              <div class="col-md-4 mb-4">
+                <div class="contact-icon">
+                  <i class="fas fa-envelope"></i>
+                </div>
+                <h4 style="color: var(--color-2);">Email</h4>
+                <p style="color: var(--color-1); font-weight: 500;">bala032000@gmail.com</p>
+              </div>
+              <div class="col-md-4 mb-4">
+                <div class="contact-icon">
+                  <i class="fas fa-phone-alt"></i>
+                </div>
+                <h4 style="color: var(--color-2);">Phone</h4>
+                <p style="color: var(--color-3); font-weight: 500;">+91-9487615909</p>
+              </div>
+              <div class="col-md-4 mb-4">
+                <div class="contact-icon">
+                  <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h4 style="color: var(--color-2);">Location</h4>
+                <p style="color: var(--color-4); font-weight: 500;">Chennai, Tamil Nadu</p>
+              </div>
+            </div>
+            
+            <div class="social-links">
+              <a href="https://github.com/Baladev01" class="social-link" target="_blank" title="GitHub">
+                <i class="fab fa-github"></i>
+              </a>
+              <a href="https://linkedin.com/in/balamurugan-webdeveloper" class="social-link" target="_blank" title="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="Balamurugan_Full_Stack.pdf" class="social-link" download target="_blank" title="Download Resume">
+                <i class="fas fa-file-pdf"></i>
+              </a>
+            </div>
+            
+            <div class="mt-5">
+              <a href="mailto:bala032000@gmail.com" class="btn btn-gradient">
+                <i class="fas fa-paper-plane me-2"></i>Send Message
+              </a>
+              <a href="tel:+919487615909" class="btn btn-outline-glow">
+                <i class="fas fa-phone me-2"></i>Call Now
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <h4 style="color: var(--color-2); margin-bottom: 15px;">
+        <i class="fas fa-crown me-2"></i>C.BALAMURUGAN
+      </h4>
+      <p style="color: rgba(255,255,255,0.85); margin-bottom: 15px; font-size: 1.1rem;">
+        <i class="fas fa-code me-1"></i>Java Full Stack Developer | Building Scalable Web Applications
+      </p>
+      <p style="color: rgba(255,255,255,0.6);">
+        © 2025 | Passionate about creating clean, efficient code solutions
+      </p>
+      <div class="mt-4">
+        <a href="#home" class="text-decoration-none" style="color: var(--color-3); font-weight: 500;">
+          <i class="fas fa-arrow-up me-1"></i>Back to Top
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    window.addEventListener('scroll', function() {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.style.padding = '15px 0';
+        navbar.style.background = 'rgba(15, 23, 42, 0.98)';
+        navbar.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.3)';
+      } else {
+        navbar.style.padding = '20px 0';
+        navbar.style.background = 'rgba(15, 23, 42, 0.95)';
+        navbar.style.boxShadow = 'none';
+      }
+    });
+
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.addEventListener('mouseenter', function() {
+        const colors = ['var(--color-1)', 'var(--color-2)', 'var(--color-3)', 'var(--color-4)'];
+        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+        this.style.borderColor = randomColor;
+        this.querySelector('.project-header h4').style.color = randomColor;
+      });
+      
+      card.addEventListener('mouseleave', function() {
+        this.style.borderColor = 'rgba(255, 255, 255, 0.15)';
+      });
+    });
+
+
+    const observerOptions = {
+      threshold: 0.2,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateX(0)';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.skill-item').forEach(item => {
+      item.style.opacity = '0';
+      item.style.transform = 'translateX(-30px)';
+      item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(item);
+    });
+
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(30px)';
+      card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(card);
+    });
+
+    document.querySelectorAll('.btn-gradient, .btn-outline-glow').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const ripple = document.createElement('span');
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const x = e.clientX - rect.left - size / 2;
+        const y = e.clientY - rect.top - size / 2;
+        
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = x + 'px';
+        ripple.style.top = y + 'px';
+        ripple.classList.add('ripple');
+        
+        this.appendChild(ripple);
+        
+        setTimeout(() => {
+          ripple.remove();
+        }, 800);
+      });
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if(targetId === '#') return;
+        const targetElement = document.querySelector(targetId);
+        if(targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    const style = document.createElement('style');
+    style.textContent = `
+      .ripple {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.6);
+        transform: scale(0);
+        animation: ripple-animation 0.8s linear;
+      }
+      
+      @keyframes ripple-animation {
+        to {
+          transform: scale(4);
+          opacity: 0;
+        }
+      }
+      
+      /* Additional animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      .animate-fade-in-up {
+        animation: fadeInUp 0.8s ease forwards;
+      }
+    `;
+    document.head.appendChild(style);
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const heroContent = document.querySelector('.hero-content');
+      heroContent.style.animation = 'fadeInUp 1s ease forwards';
+    });
+  </script>
+</body>
+</html>   
